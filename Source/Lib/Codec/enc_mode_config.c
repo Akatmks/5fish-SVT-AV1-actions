@@ -5102,11 +5102,11 @@ uint8_t svt_aom_set_nic_controls(ModeDecisionContext* ctx, uint8_t nic_level) {
 
 void svt_aom_set_nsq_geom_ctrls(ModeDecisionContext* ctx, uint8_t nsq_geom_level, uint8_t* allow_HVA_HVB,
                                 uint8_t* allow_HV4, uint8_t* min_nsq_bsize,
-                                int8_t lineart_psy_bias, int8_t texture_psy_bias) {
+                                const int8_t lineart_psy_bias, const int8_t texture_psy_bias) {
     NsqGeomCtrls  nsq_geom_ctrls_struct = {0};
     NsqGeomCtrls* nsq_geom_ctrls        = &nsq_geom_ctrls_struct;
     // `--psy-bias` & `--balancing` MD search
-    const bool psy_bias_HVA_HVB = lineart_psy_bias >= 3 || texture_psy_bias >= 3;
+    const uint8_t psy_bias_HVA_HVB = lineart_psy_bias >= 3 || texture_psy_bias >= 3;
     switch (nsq_geom_level) {
     case 0:
         nsq_geom_ctrls->enabled            = 0;
