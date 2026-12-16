@@ -4726,7 +4726,8 @@ static void set_param_based_on_input(SequenceControlSet* scs) {
         }
         disallow_nsq               = MIN(disallow_nsq, nsq_geom_level == 0);
         uint8_t temp_allow_HVA_HVB = 0, temp_allow_HV4 = 0;
-        svt_aom_set_nsq_geom_ctrls(NULL, nsq_geom_level, &temp_allow_HVA_HVB, &temp_allow_HV4, &min_nsq_bsize);
+        svt_aom_set_nsq_geom_ctrls(NULL, nsq_geom_level, &temp_allow_HVA_HVB, &temp_allow_HV4, &min_nsq_bsize,
+                                   scs->static_config.lineart_psy_bias, scs->static_config.texture_psy_bias);
         allow_HVA_HVB |= temp_allow_HVA_HVB;
         allow_HV4 |= temp_allow_HV4;
         h_v_only     = h_v_only && !allow_HVA_HVB && !allow_HV4;
